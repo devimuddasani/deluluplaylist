@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💀 Delulu Playlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://pwwpkbouadrtpwsqnbaq.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3d3BrYm91YWRydHB3c3FuYmFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4NzQ1NTMsImV4cCI6MjA5NTQ1MDU1M30.SBrUITDBph2GoiZI3-DoVRkFlchX78V0ki0-STKjdcs';
+window.__fbReady=false;
+window.addEventListener('DOMContentLoaded',function(){
+  try{window.__sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);window.__fbReady=true;}catch(e){console.error('Supabase init failed',e);}
+});
+</script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--pink:#f953c6;--purple:#8e54e9;--blue:#56ccf2;--text:rgba(255,255,255,0.45)}
+  body{min-height:100vh;background:linear-gradient(160deg,#0a0a0f 0%,#12071e 50%,#0a0f1a 100%);font-family:'DM Sans',sans-serif;color:#fff;padding-bottom:100px}
+  @keyframes wave{0%,100%{height:4px}50%{height:16px}}
+  @keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .view{animation:fadeIn 0.25s ease}
+  .header{padding:28px 20px 0;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block}
+  .logo-sub{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:2px;font-weight:700;margin-top:2px}
+  .ai-badge{background:linear-gradient(90deg,var(--pink),var(--purple));border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:4px}
+  .back-btn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px}
+  .section{padding:20px 20px 0}
+  .label{font-size:11px;font-weight:700;color:var(--text);letter-spacing:1.5px;margin-bottom:8px;text-transform:uppercase}
+  .input{width:100%;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;padding:12px 14px;color:#fff;font-size:15px;outline:none;font-family:'DM Sans',sans-serif;transition:border-color 0.2s}
+  .input:focus{border-color:rgba(249,83,198,0.5)}
+  .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));border:none;border-radius:12px;padding:12px 22px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:opacity 0.15s}
+  .btn-primary:hover{opacity:0.85}
+  .btn-danger{background:rgba(231,76,60,0.15);border:1px solid rgba(231,76,60,0.3);border-radius:12px;padding:8px 14px;color:#e74c3c;font-weight:700;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .tab-bar{display:flex;gap:8px;padding:18px 20px 0}
+  .tab{border-radius:30px;padding:8px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+  .tab.active{background:rgba(249,83,198,0.15);border:1.5px solid rgba(249,83,198,0.6);color:var(--pink)}
+  .tab.inactive{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)}
+  .pill{background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:6px 14px;font-size:12px;font-weight:600;cursor:pointer;color:rgba(255,255,255,0.6);white-space:nowrap;font-family:'DM Sans',sans-serif;transition:all 0.15s}
+  .pill.active{background:rgba(249,83,198,0.2);border-color:var(--pink);color:var(--pink)}
+  .pill-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .song-row{display:flex;flex-direction:column;gap:10px;background:rgba(255,255,255,0.04);border-radius:14px;padding:10px 12px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.06);animation:slideIn 0.2s ease}
+  .playlist-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .playlist-card{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.08);border-radius:18px;padding:14px;cursor:pointer;transition:all 0.2s;display:flex;flex-direction:column;gap:10px}
+  .playlist-card:hover{transform:translateY(-3px)}
+  .album-cover{border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0}
+  .album-texture{position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,0.04) 0px,rgba(255,255,255,0.04) 1px,transparent 1px,transparent 8px)}
+  .sound-wave{display:flex;align-items:center;gap:2px;height:20px}
+  .wave-bar{width:3px;border-radius:2px;animation:wave 0.8s ease-in-out infinite alternate}
+  .now-playing{margin:16px 20px 0;background:rgba(249,83,198,0.07);border:1px solid rgba(249,83,198,0.15);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:12px}
+  .share-code-box{background:rgba(249,83,198,0.08);border:1.5px solid rgba(249,83,198,0.25);border-radius:20px;padding:20px;text-align:center;margin-bottom:20px}
+  .code-display{font-family:monospace;font-size:40px;font-weight:900;letter-spacing:12px;color:#fff;margin:10px 0}
+  .ai-suggest{background:rgba(249,83,198,0.1);border:1px solid rgba(249,83,198,0.25);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13px;color:rgba(255,255,255,0.85);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .progress-bar-bg{height:3px;border-radius:3px;background:rgba(255,255,255,0.08);overflow:hidden}
+  .progress-bar-fill{height:100%;border-radius:3px;transition:width 0.4s}
+  .empty-state{text-align:center;padding:50px 0}
+  .empty-emoji{font-size:60px;margin-bottom:16px;display:block;animation:pulse 2s ease-in-out infinite}
+  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;padding:10px 24px;border-radius:30px;font-weight:700;font-size:14px;z-index:200;animation:fadeIn 0.2s ease;white-space:nowrap;max-width:90vw;text-align:center}
+  .emoji-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .emoji-btn{font-size:22px;border-radius:10px;padding:6px 8px;cursor:pointer;transition:all 0.15s;border:1.5px solid transparent}
+  .emoji-btn.selected{background:rgba(249,83,198,0.2);border-color:var(--pink)}
+  .emoji-btn:not(.selected){background:rgba(255,255,255,0.06)}
+  .loader{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:4px}
+  .play-btns{display:flex;gap:6px;width:100%;flex-wrap:wrap}
+  .play-btn{flex:1;text-decoration:none;border-radius:8px;padding:7px 0;font-size:11px;font-weight:700;color:#fff;text-align:center;min-width:60px}
+  .chat-panel{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#0d0917;border-top:1.5px solid rgba(249,83,198,0.25);display:flex;flex-direction:column;transition:transform 0.3s ease;max-height:70vh}
+  .chat-panel.closed{transform:translateY(100%)}
+  .chat-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0}
+  .chat-msgs{flex:1;overflow-y:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px;min-height:120px}
+  .chat-bubble{max-width:82%;padding:9px 13px;border-radius:14px;font-size:13px;line-height:1.5}
+  .chat-bubble.user{background:linear-gradient(135deg,rgba(249,83,198,0.25),rgba(142,84,233,0.25));border:1px solid rgba(249,83,198,0.3);align-self:flex-end;color:#fff}
+  .chat-bubble.ai{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);align-self:flex-start;color:rgba(255,255,255,0.9)}
+  .chat-typing{display:flex;gap:4px;align-items:center;padding:10px 13px}
+  .chat-dot{width:6px;height:6px;border-radius:50%;background:rgba(249,83,198,0.7);animation:pulse 1s ease-in-out infinite}
+  .chat-input-row{display:flex;gap:8px;padding:10px 16px 16px;flex-shrink:0;border-top:1px solid rgba(255,255,255,0.07)}
+  .chat-fab{position:fixed;bottom:20px;right:20px;z-index:99;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));border:none;font-size:22px;cursor:pointer;box-shadow:0 4px 20px rgba(249,83,198,0.4);display:flex;align-items:center;justify-content:center;transition:transform 0.2s}
+  .chat-fab:hover{transform:scale(1.08)}
+  .chat-pill{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:600;color:rgba(255,255,255,0.6);cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif}
+  .chat-pill:hover{background:rgba(249,83,198,0.15);border-color:rgba(249,83,198,0.4);color:var(--pink)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast-container"></div>
+<script>
+const LOCAL_KEY='delulu_v6';
+const MOODS=['🔥 Hype','💫 Chill','😭 Feels','💃 Dance','🌙 Late Night','☀️ Morning','💪 Workout','❤️ Love'];
+const GENRES=['Pop','Hip-Hop','R&B','Rock','Electronic','Indie','Jazz','Classical','K-Pop','Afrobeats'];
+const EMOJIS=['🎵','🎸','🎹','🎺','🥁','🎷','🎻','🎤','🎧','💿','🌊','🔥','💫','🌙','☀️','❤️','💃','🕺'];
+const COVERS=[
+  {bg:'linear-gradient(135deg,#f953c6,#b91d73)',bar:'#f953c6'},
+  {bg:'linear-gradient(135deg,#4776e6,#8e54e9)',bar:'#8e54e9'},
+  {bg:'linear-gradient(135deg,#11998e,#38ef7d)',bar:'#38ef7d'},
+  {bg:'linear-gradient(135deg,#f7971e,#ffd200)',bar:'#ffd200'},
+  {bg:'linear-gradient(135deg,#e96c5b,#f7b733)',bar:'#f7b733'},
+  {bg:'linear-gradient(135deg,#56ccf2,#2f80ed)',bar:'#56ccf2'},
+  {bg:'linear-gradient(135deg,#c471ed,#f64f59)',bar:'#c471ed'},
+  {bg:'linear-gradient(135deg,#43e97b,#38f9d7)',bar:'#43e97b'},
+];
+
+let S={
+  view:'home',playlists:[],sel:null,sharePl:null,
+  browseCode:'',browseResult:null,browseError:'',
+  newPl:{name:'',emoji:'🎵',description:'',mood:'',genre:''},
+  newSong:{title:'',artist:''},
+  aiSug:'',aiLoading:false,
+  chatOpen:false,chatMessages:[],chatInput:'',chatLoading:false,
+  chatMode:'friend',chatUsername:'',chatUsernameSet:false,chatUnsub:null
+};
+
+// ── STORAGE ───────────────────────────────────────────────
+function loadLocal(){try{const d=localStorage.getItem(LOCAL_KEY);if(d)S.playlists=JSON.parse(d);}catch{}}
+function saveLocal(){try{localStorage.setItem(LOCAL_KEY,JSON.stringify(S.playlists));}catch{}}
+
+// ── HELPERS ───────────────────────────────────────────────
+function genCode(){return Math.random().toString(36).substring(2,8).toUpperCase();}
+function hashCode(s){let h=0;for(let i=0;i<s.length;i++)h=Math.imul(31,h)+s.charCodeAt(i)|0;return Math.abs(h);}
+function getCover(pl){return COVERS[hashCode(pl.code)%COVERS.length];}
+function showToast(msg,dur=2500){const c=document.getElementById('toast-container');const t=document.createElement('div');t.className='toast';t.textContent=msg;c.appendChild(t);setTimeout(()=>t.remove(),dur);}
+function wave(color){return `<div class="sound-wave">${[1,2,3,4,3].map((h,i)=>`<div class="wave-bar" style="background:${color};height:${h*4}px;animation-delay:${i*0.1}s"></div>`).join('')}</div>`;}
+function vinyl(color){return `<div style="width:36px;height:36px;border-radius:50%;background:conic-gradient(${color} 0deg,#1a1a2e 60deg,${color} 120deg,#1a1a2e 180deg,${color} 240deg,#1a1a2e 300deg,${color} 360deg);box-shadow:0 0 8px ${color}55;display:flex;align-items:center;justify-content:center;flex-shrink:0"><div style="width:10px;height:10px;border-radius:50%;background:#1a1a2e;border:2px solid ${color}"></div></div>`;}
+function cover(pl,size=72){const c=getCover(pl);return `<div class="album-cover" style="width:${size}px;height:${size}px;background:${c.bg};font-size:${size*0.4}px;box-shadow:0 4px 20px ${c.bar}44;border-radius:${size*0.18}px"><div class="album-texture"></div><span style="position:relative;z-index:1">${pl.emoji||'🎵'}</span></div>`;}
+
+function playBtns(title,artist){
+  const q=encodeURIComponent(`${title} ${artist||''}`);
+  return `<div class="play-btns">
+    <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" class="play-btn" style="background:#ff0000">▶ YouTube</a>
+    <a href="https://open.spotify.com/search/${q}" target="_blank" class="play-btn" style="background:#1db954">♫ Spotify</a>
+    <a href="https://www.jiosaavn.com/search/${q}" target="_blank" class="play-btn" style="background:#e8417a">🎵 JioSaavn</a>
+    <a href="https://music.youtube.com/search?q=${q}" target="_blank" class="play-btn" style="background:#ff6600">🎵 YT Music</a>
+  </div>`;}
+
+// ── SHARE via encoded link ────────────────────────────────
+function encodePlaylist(pl){
+  try{return btoa(unescape(encodeURIComponent(JSON.stringify(pl))));}catch{return null;}
+}
+function decodePlaylist(str){
+  try{return JSON.parse(decodeURIComponent(escape(atob(str))));}catch{return null;}
+}
+function getShareLink(pl){
+  const base=window.location.href.split('?')[0].split('#')[0];
+  return `${base}?pl=${encodePlaylist(pl)}`;
+}
+function checkUrlForPlaylist(){
+  const params=new URLSearchParams(window.location.search);
+  const plData=params.get('pl');
+  if(plData){const pl=decodePlaylist(plData);if(pl&&pl.name){S.browseResult=pl;S.view='browse';}}
+}
+
+// ── VIEWS ─────────────────────────────────────────────────
+function renderHome(){
+  return `<div class="view">
+    <div class="header">
+      <div><span class="logo">💀 Delulu Playlist</span><div class="logo-sub">EVERYTIME THAT HITS DIFFERENT</div></div>
+      <span class="ai-badge">✦ AI powered</span>
+    </div>
+    <div class="now-playing">
+      ${wave('#f953c6')}
+      <div style="flex:1"><div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.7)">Your music, your vibe</div><div style="font-size:10px;color:var(--text)">Create · Collect · Share 🎵</div></div>
+      <span style="font-size:20px">🎧</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab active" id="go-create">＋ New Playlist</button>
+      <button class="tab inactive" id="go-browse">🔗 Friend's Playlist</button>
+    </div>
+    <div class="section">
+      ${S.playlists.length===0
+        ?`<div class="empty-state"><span class="empty-emoji">🎵</span>
+           <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:800;margin-bottom:8px">No playlists yet</div>
+           <div style="color:var(--text);font-size:14px;margin-bottom:24px">Create your first playlist 🎧</div>
+           <button class="btn-primary" id="go-create2">Create Playlist →</button></div>`
+        :`<div class="label" style="margin-bottom:14px">Your Playlists · ${S.playlists.length}</div>
+          <div class="playlist-grid">${S.playlists.map(p=>{
+            const c=getCover(p);const pct=Math.min(100,(p.songs?.length||0)*10);
+            return `<div class="playlist-card" style="border-color:${c.bar}33" data-open="${p.code}">
+              ${cover(p,72)}
+              <div><div style="font-weight:700;font-size:14px;line-height:1.3">${p.name}</div>
+              <div style="font-size:11px;color:var(--text);margin-top:3px">${p.songs?.length||0} tracks</div></div>
+              <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;background:${c.bar}"></div></div>
+              <button class="btn-share-card" data-share="${p.code}" style="background:${c.bar}22;border:1px solid ${c.bar}55;border-radius:8px;padding:5px 0;font-size:11px;font-weight:700;cursor:pointer;color:${c.bar};width:100%;font-family:'DM Sans',sans-serif">Share ↗</button>
+            </div>`;}).join('')}</div>`}
+    </div>
+  </div>`;}
+
+function renderCreate(){
+  const np=S.newPl;
+  return `<div class="view">
+    <div class="header">
+      <button class="back-btn" id="go-back">←</button>
+      <span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:800;background:linear-gradient(90deg,#f953c6,#8e54e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent">New Playlist</span>
+      <span class="ai-badge">${S.aiLoading?'✦ thinking…':'✦ AI'}</span>
+    </div>
+    <div class="section">
+      <div class="label">Pick Vibe Icon</div>
+      <div class="emoji-grid">${EMOJIS.map(e=>`<button class="emoji-btn${np.emoji===e?' selected':''}" data-emoji="${e}">${e}</button>`).join('')}</div>
+      <div class="label">Playlist Name *</div>
+      <input class="input" id="inp-name" placeholder="e.g. Sunday Morning Vibes" value="${np.name}" style="margin-bottom:16px"/>
+      <div class="label">Mood</div>
+      <div class="pill-wrap">${MOODS.map(m=>`<button class="pill${np.mood===m?' active':''}" data-mood="${m}">${m}</button>`).join('')}</div>
+      <div class="label">Genre</div>
+      <div class="pill-wrap">${GENRES.map(g=>`<button class="pill${np.genre===g?' active':''}" data-genre="${g}">${g}</button>`).join('')}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <div class="label" style="margin-bottom:0">Description</div>
+        <button id="btn-ai" style="background:linear-gradient(90deg,#f953c6,#8e54e9);border:none;border-radius:10px;padding:5px 14px;font-size:11px;font-weight:800;color:#fff;cursor:pointer">✦ ${S.aiLoading?'Writing…':'AI Write'}</button>
+      </div>
+      ${S.aiSug?`<div class="ai-suggest"><span>${S.aiSug}</span><button id="use-ai" style="background:rgba(249,83,198,0.2);border:1px solid #f953c655;border-radius:8px;padding:4px 12px;color:#f953c6;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap">Use ✓</button></div>`:''}
+      <input class="input" id="inp-desc" placeholder="Describe the vibe…" value="${np.description}" style="margin-bottom:28px"/>
+      <button class="btn-primary" id="do-create" style="width:100%;padding:16px;font-size:16px;border-radius:16px">🎵 Create Playlist</button>
+    </div>
+  </div>`;}
+
+function renderDetail(){
+  const pl=S.sel;const c=getCover(pl);
+  return `<div class="view">
+    <div class="header">
+      <button class="back-btn" id="go-back">←</button>
+      <span style="font-family:monospace;font-size:12px;color:var(--text);font-weight:700">#${pl.code}</span>
+      <button class="btn-danger" id="do-delete">🗑</button>
+    </div>
+    <div style="padding:20px 20px 0;display:flex;gap:16px;align-items:center">
+      ${cover(pl,100)}
+      <div style="flex:1">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:800;line-height:1.2">${pl.name}</div>
+        ${pl.description?`<div style="color:var(--text);font-size:12px;margin-top:4px">${pl.description}</div>`:''}
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          ${pl.mood?`<span class="pill" style="cursor:default;font-size:11px;padding:4px 10px">${pl.mood}</span>`:''}
+          ${pl.genre?`<span class="pill" style="cursor:default;font-size:11px;padding:4px 10px">${pl.genre}</span>`:''}
+        </div>
+      </div>
+    </div>
+    <div style="padding:16px 20px 0;display:flex;gap:10px">
+      <button class="btn-primary" id="go-share" style="flex:1;padding:11px">Share ↗</button>
+      <button class="btn-primary" id="open-chat" style="flex:1;padding:11px;background:linear-gradient(135deg,#8e54e9,#56ccf2)">💬 Chat</button>
+    </div>
+    <div class="section">
+      <div class="label">Add a Track</div>
+      <div style="background:rgba(255,255,255,0.04);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.07)">
+        <input class="input" id="inp-title" placeholder="Song title" style="margin-bottom:10px"/>
+        <div style="display:flex;gap:8px">
+          <input class="input" id="inp-artist" placeholder="Artist name" style="flex:1"/>
+          <button class="btn-primary" id="do-add" style="padding:12px 18px;border-radius:12px;font-size:20px">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="section" style="margin-top:20px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="label" style="margin-bottom:0">${pl.songs?.length||0} Tracks</div>
+        ${(pl.songs?.length||0)>0?wave(c.bar):''}
+      </div>
+      ${(!pl.songs||pl.songs.length===0)?`<div style="text-align:center;padding:30px 0;color:rgba(255,255,255,0.2);font-size:14px">🎵 Add your first track above</div>`:''}
+      ${(pl.songs||[]).map((s,i)=>`
+        <div class="song-row">
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+            <div style="display:flex;align-items:center;gap:12px">${vinyl(c.bar)}<div><div style="font-weight:600;font-size:14px">${s.title}</div><div style="font-size:12px;color:var(--text)">${s.artist||'Unknown Artist'}</div></div></div>
+            <button data-rid="${s.id}" style="background:none;border:none;color:rgba(255,255,255,0.25);cursor:pointer;font-size:18px;padding:0 4px">×</button>
+          </div>
+          ${playBtns(s.title,s.artist)}
+        </div>`).join('')}
+    </div>
+  </div>`;}
+
+function renderShare(){
+  const pl=S.sharePl;const c=getCover(pl);
+  return `<div class="view">
+    <div class="header">
+      <button class="back-btn" id="go-back">←</button>
+      <span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:800;background:linear-gradient(90deg,#f953c6,#8e54e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Share Playlist</span>
+      <span></span>
+    </div>
+    <div class="section">
+      <div style="display:flex;justify-content:center;margin:20px 0 20px">
+        <div style="width:140px;height:140px;border-radius:24px;background:${c.bg};display:flex;align-items:center;justify-content:center;font-size:64px;box-shadow:0 20px 60px ${c.bar}66;position:relative;overflow:hidden">
+          <div class="album-texture"></div><span style="position:relative;z-index:1">${pl.emoji}</span>
+        </div>
+      </div>
+      <div style="text-align:center;margin-bottom:20px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:800">${pl.name}</div>
+        ${pl.description?`<div style="color:var(--text);font-size:13px;margin-top:6px">${pl.description}</div>`:''}
+        <div style="color:var(--text);font-size:12px;margin-top:4px">${pl.songs?.length||0} tracks</div>
+      </div>
+      <div class="share-code-box">
+        <div style="font-size:11px;font-weight:700;color:var(--pink);letter-spacing:2px;margin-bottom:6px">SHARE YOUR PLAYLIST</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:14px">Tap the button below and send the link to your friend on WhatsApp — they tap it and instantly see your playlist with play buttons! 🎵</div>
+        <button class="btn-primary" id="do-copy-link" style="width:100%;padding:13px;font-size:15px;margin-bottom:10px">🔗 Copy Share Link</button>
+        <div style="font-size:11px;color:rgba(255,255,255,0.25)">Friend taps link → sees your playlist → taps YouTube/Spotify/JioSaavn to play!</div>
+      </div>
+      <div class="label">${pl.songs?.length||0} Tracks</div>
+      ${(pl.songs||[]).map((s,i)=>`
+        <div class="song-row">
+          <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+            <div style="display:flex;align-items:center;gap:12px">${vinyl(c.bar)}<div><div style="font-weight:600;font-size:14px">${s.title}</div><div style="font-size:12px;color:var(--text)">${s.artist||''}</div></div></div>
+            <span style="font-family:monospace;font-size:11px;color:rgba(255,255,255,0.2)">${String(i+1).padStart(2,'0')}</span>
+          </div>
+          ${playBtns(s.title,s.artist)}
+        </div>`).join('')}
+    </div>
+  </div>`;}
+
+function renderBrowse(){
+  const br=S.browseResult;
+  return `<div class="view">
+    <div class="header">
+      <button class="back-btn" id="go-back">←</button>
+      <span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:800;background:linear-gradient(90deg,#56ccf2,#8e54e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent">Friend's Playlist</span>
+      <span></span>
+    </div>
+    <div class="section">
+      ${!br?`<div style="background:rgba(86,204,242,0.07);border:1px solid rgba(86,204,242,0.2);border-radius:20px;padding:30px 20px;text-align:center">
+        <div style="font-size:48px;margin-bottom:12px">🎧</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px">No playlist loaded yet</div>
+        <div style="font-size:13px;color:var(--text)">Ask your friend to tap Share and send you the link via WhatsApp. Tap the link to open their playlist here!</div>
+      </div>`:`
+        <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px">
+          ${cover(br,80)}
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:800">${br.name}</div>
+            <div style="color:var(--text);font-size:12px;margin-top:3px">${br.songs?.length||0} tracks</div>
+            ${br.description?`<div style="color:var(--text);font-size:12px;margin-top:4px">${br.description}</div>`:''}
+          </div>
+        </div>
+        <div class="label">Tracklist — Tap to Play 🎵</div>
+        ${(br.songs||[]).map((s,i)=>`
+          <div class="song-row">
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+              <div style="display:flex;align-items:center;gap:12px">${vinyl(getCover(br).bar)}<div><div style="font-weight:600;font-size:14px">${s.title}</div><div style="font-size:12px;color:var(--text)">${s.artist||'Unknown Artist'}</div></div></div>
+              <span style="font-family:monospace;font-size:11px;color:rgba(255,255,255,0.2)">${String(i+1).padStart(2,'0')}</span>
+            </div>
+            ${playBtns(s.title,s.artist)}
+          </div>`).join('')}
+      `}
+    </div>
+  </div>`;}
+
+function renderChatPanel(){
+  const pl=S.sel;
+  const fbReady=window.__fbReady;
+
+  // username entry screen
+  if(fbReady&&!S.chatUsernameSet){
+    return `<div class="chat-panel${S.chatOpen?'':' closed'}" id="chat-panel">
+      <div class="chat-header">
+        <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">💬</span>
+          <div><div style="font-weight:700;font-size:14px">Group Chat · ${pl.name}</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.35)">Chat with friends in real-time ✦</div></div>
+        </div>
+        <button id="close-chat" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:22px;cursor:pointer;line-height:1">×</button>
+      </div>
+      <div style="padding:24px 20px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center">
+        <span style="font-size:40px">🎤</span>
+        <div style="font-size:15px;font-weight:700">What's your name?</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.4)">Friends in this chat will see it</div>
+        <input class="input" id="username-inp" placeholder="e.g. Devi 🌙" style="text-align:center;font-size:16px"/>
+        <button class="btn-primary" id="set-username" style="width:100%;padding:13px;font-size:15px">Join Chat 🎵</button>
+      </div>
+    </div>`;
+  }
+
+  const msgs=S.chatMessages;
+  const myName=S.chatUsername;
+
+  return `<div class="chat-panel${S.chatOpen?'':' closed'}" id="chat-panel">
+    <div class="chat-header">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px">💬</span>
+        <div>
+          <div style="font-weight:700;font-size:14px">${fbReady?`Group Chat · ${pl.name}`:`AI Chat · ${pl.name}`}</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.35)">${fbReady?`You're chatting as <b style="color:var(--pink)">${myName}</b>`:'AI knows your playlist ✦'}</div>
+        </div>
+      </div>
+      <button id="close-chat" style="background:none;border:none;color:rgba(255,255,255,0.4);font-size:22px;cursor:pointer;line-height:1">×</button>
+    </div>
+    ${!fbReady?`<div style="background:rgba(255,180,0,0.1);border-bottom:1px solid rgba(255,180,0,0.2);padding:8px 16px;font-size:11px;color:rgba(255,200,0,0.8);text-align:center">⚙️ Chat unavailable — check connection.</div>`:''}
+    ${msgs.length===0&&!fbReady?`<div style="padding:12px 16px 0;display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0">
+      <button class="chat-pill" data-prompt="What's the vibe of this playlist?">What's the vibe?</button>
+      <button class="chat-pill" data-prompt="Suggest 5 similar songs I should add">Suggest songs 🎵</button>
+      <button class="chat-pill" data-prompt="Write a short caption for sharing this playlist on Instagram">Instagram caption ✨</button>
+      <button class="chat-pill" data-prompt="Which song on this list is probably the most emotional?">Most emotional track?</button>
+    </div>`:''}
+    <div class="chat-msgs" id="chat-msgs">
+      ${msgs.length===0&&fbReady?`<div style="text-align:center;padding:30px 0;color:rgba(255,255,255,0.2);font-size:13px">🎵 No messages yet — say hi!</div>`:''}
+      ${msgs.map(m=>{
+        const isMe=fbReady?(m.name===myName):(m.role==='user');
+        const label=fbReady&&!isMe?`<div style="font-size:10px;color:rgba(255,255,255,0.35);margin-bottom:3px;font-weight:700">${m.name||'Friend'}</div>`:'';
+        return `<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'}">
+          ${!isMe?label:''}
+          <div class="chat-bubble ${isMe?'user':'ai'}">${m.content||m.text||''}</div>
+        </div>`;
+      }).join('')}
+      ${S.chatLoading?`<div class="chat-bubble ai"><div class="chat-typing"><div class="chat-dot" style="animation-delay:0s"></div><div class="chat-dot" style="animation-delay:0.2s"></div><div class="chat-dot" style="animation-delay:0.4s"></div></div></div>`:''}
+    </div>
+    <div class="chat-input-row">
+      <input class="input" id="chat-inp" placeholder="${fbReady?'Message your friends…':'Ask the AI about this playlist…'}" value="${S.chatInput}" style="flex:1;padding:10px 14px;font-size:13px"/>
+      <button class="btn-primary" id="chat-send" style="padding:10px 16px;border-radius:12px;font-size:16px;flex-shrink:0">${S.chatLoading?'…':'➤'}</button>
+    </div>
+  </div>`;
+}
+
+function subscribeToChat(plCode){
+  if(S.chatUnsub)return;
+  const sb=window.__sb;
+  // load existing messages
+  sb.from('Deluluplaylist').select('*').eq('playlist_code',plCode).order('created_at',{ascending:true})
+    .then(({data})=>{
+      if(data)S.chatMessages=data;
+      render();scrollChatBottom();
+    });
+  // subscribe to new messages
+  const channel=sb.channel('chat_'+plCode)
+    .on('postgres_changes',{event:'INSERT',schema:'public',table:'Deluluplaylist',filter:`playlist_code=eq.${plCode}`},
+      payload=>{S.chatMessages.push(payload.new);const msgs=document.getElementById('chat-msgs');if(msgs){const el=renderChatPanel();const tmp=document.createElement('div');tmp.innerHTML=el;const panel=document.getElementById('chat-panel');if(panel){panel.replaceWith(tmp.firstChild);attachChatEvents();scrollChatBottom();}}})
+    .subscribe();
+  S.chatUnsub=()=>sb.removeChannel(channel);
+}
+
+async function sendFriendMsg(msg){
+  const sb=window.__sb;
+  const{error}=await sb.from('Deluluplaylist').insert({playlist_code:S.sel.code,name:S.chatUsername,text:msg});
+  if(error)showToast('Failed to send 😢');
+}
+
+async function sendChat(msg){
+  if(!msg.trim()||S.chatLoading)return;
+  S.chatInput='';
+  if(window.__fbReady){await sendFriendMsg(msg);const inp=document.getElementById('chat-inp');if(inp)inp.value='';return;}
+  // AI fallback
+  const pl=S.sel;
+  const songs=(pl.songs||[]).map(s=>`"${s.title}" by ${s.artist||'Unknown Artist'}`).join(', ')||'(no songs added yet)';
+  S.chatMessages.push({role:'user',content:msg});
+  S.chatLoading=true;render();scrollChatBottom();
+  try{
+    const history=S.chatMessages.slice(0,-1).map(m=>({role:m.role==='user'?'user':'assistant',content:m.content}));
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:`You are a fun, slightly sassy music AI chatbot for the Delulu Playlist app. You know about this playlist:\nName: "${pl.name}"\nDescription: "${pl.description||'none'}"\nMood: ${pl.mood||'not set'}\nGenre: ${pl.genre||'not set'}\nSongs: ${songs}\n\nBe warm, fun, and music-obsessed. Keep responses concise (2-4 sentences). Use occasional music emojis.`,
+        messages:[...history,{role:'user',content:msg}]})});
+    const d=await res.json();
+    const text=d.content?.map(c=>c.text||'').join('').trim()||'Hmm, vibes are off — try again? 🎵';
+    S.chatMessages.push({role:'ai',content:text});
+  }catch{S.chatMessages.push({role:'ai',content:'Something went wrong! Check your connection 🎧'});}
+  S.chatLoading=false;render();scrollChatBottom();
+}
+
+function attachChatEvents(){
+  q('close-chat',el=>el.onclick=()=>{S.chatOpen=false;if(S.chatUnsub){S.chatUnsub();S.chatUnsub=null;}render();});
+  q('set-username',el=>el.onclick=()=>{
+    const inp=document.getElementById('username-inp');
+    const name=(inp?.value||'').trim();
+    if(!name)return showToast('Enter your name!');
+    S.chatUsername=name;S.chatUsernameSet=true;
+    S.chatMessages=[];
+    render();
+    subscribeToChat(S.sel.code);
+    scrollChatBottom();
+  });
+  q('username-inp',el=>el.onkeydown=e=>{if(e.key==='Enter'){const btn=document.getElementById('set-username');btn?.click();}});
+  q('chat-send',el=>el.onclick=()=>{const inp=document.getElementById('chat-inp');const msg=(inp?.value||S.chatInput).trim();if(msg)sendChat(msg);});
+  q('chat-inp',el=>{
+    el.oninput=e=>S.chatInput=e.target.value;
+    el.onkeydown=e=>{if(e.key==='Enter'){const msg=el.value.trim();if(msg)sendChat(msg);}};
+  });
+  document.querySelectorAll('[data-prompt]').forEach(el=>el.onclick=()=>sendChat(el.dataset.prompt));
+  q('show-setup',el=>el.onclick=e=>{e.preventDefault();showToast('Edit FIREBASE_CONFIG in the HTML file 🔧',5000);});
+}
+
+
+function scrollChatBottom(){setTimeout(()=>{const el=document.getElementById('chat-msgs');if(el)el.scrollTop=el.scrollHeight;},80);}
+
+// ── RENDER ────────────────────────────────────────────────
+function render(){
+  const app=document.getElementById('app');
+  if(S.view==='home') app.innerHTML=renderHome();
+  else if(S.view==='create') app.innerHTML=renderCreate();
+  else if(S.view==='detail') app.innerHTML=renderDetail()+renderChatPanel();
+  else if(S.view==='share') app.innerHTML=renderShare();
+  else if(S.view==='browse') app.innerHTML=renderBrowse();
+  attachEvents();
+}
+
+// ── EVENTS ────────────────────────────────────────────────
+function attachEvents(){
+  q('go-back',el=>el.onclick=()=>{
+    if(S.view==='create'){S.aiSug='';S.newPl={name:'',emoji:'🎵',description:'',mood:'',genre:''};}
+    if(S.view==='browse'){S.browseResult=null;}
+    if(S.view==='detail'){S.chatOpen=false;S.chatMessages=[];S.chatInput='';S.chatUsernameSet=false;if(S.chatUnsub){S.chatUnsub();S.chatUnsub=null;}}
+    S.view='home';render();
+  });
+  q('go-create',el=>el.onclick=()=>{S.view='create';render();});
+  q('go-create2',el=>el.onclick=()=>{S.view='create';render();});
+  q('go-browse',el=>el.onclick=()=>{S.view='browse';render();});
+  q('go-share',el=>el.onclick=()=>{S.sharePl=S.sel;S.view='share';render();});
+
+  document.querySelectorAll('[data-open]').forEach(el=>{
+    el.onclick=()=>{const p=S.playlists.find(x=>x.code===el.dataset.open);if(p){S.sel=p;S.view='detail';render();}};
+  });
+  document.querySelectorAll('[data-share]').forEach(el=>{
+    el.onclick=(e)=>{e.stopPropagation();const p=S.playlists.find(x=>x.code===el.dataset.share);if(p){S.sharePl=p;S.view='share';render();}};
+  });
+
+  q('inp-name',el=>el.oninput=e=>S.newPl.name=e.target.value);
+  q('inp-desc',el=>el.oninput=e=>S.newPl.description=e.target.value);
+  document.querySelectorAll('[data-emoji]').forEach(el=>el.onclick=()=>{S.newPl.emoji=el.dataset.emoji;render();});
+  document.querySelectorAll('[data-mood]').forEach(el=>el.onclick=()=>{S.newPl.mood=S.newPl.mood===el.dataset.mood?'':el.dataset.mood;render();});
+  document.querySelectorAll('[data-genre]').forEach(el=>el.onclick=()=>{S.newPl.genre=S.newPl.genre===el.dataset.genre?'':el.dataset.genre;render();});
+
+  q('btn-ai',el=>el.onclick=async()=>{
+    const ni=document.getElementById('inp-name');if(ni)S.newPl.name=ni.value;
+    if(!S.newPl.name&&!S.newPl.mood&&!S.newPl.genre)return;
+    S.aiLoading=true;S.aiSug='';render();
+    try{
+      const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:100,
+          messages:[{role:'user',content:`Write a short catchy 1-sentence playlist description (max 18 words) for "${S.newPl.name}" mood:${S.newPl.mood||'any'} genre:${S.newPl.genre||'mixed'}. Fun & creative. Only the description, no quotes.`}]})});
+      const d=await res.json();S.aiSug=d.content?.map(c=>c.text||'').join('').trim()||'';
+    }catch{S.aiSug='Write your own vibe! ✨';}
+    S.aiLoading=false;render();
+  });
+
+  q('use-ai',el=>el.onclick=()=>{S.newPl.description=S.aiSug;render();});
+
+  q('do-create',el=>el.onclick=()=>{
+    const ni=document.getElementById('inp-name');const nd=document.getElementById('inp-desc');
+    if(ni)S.newPl.name=ni.value.trim();if(nd)S.newPl.description=nd.value;
+    if(!S.newPl.name)return showToast('Please enter a playlist name!');
+    const pl={...S.newPl,songs:[],code:genCode(),createdAt:Date.now()};
+    S.playlists.unshift(pl);saveLocal();
+    S.sel=pl;S.newPl={name:'',emoji:'🎵',description:'',mood:'',genre:''};S.aiSug='';
+    S.view='detail';render();
+    showToast('🎵 Playlist created!');
+  });
+
+  q('do-delete',el=>el.onclick=()=>{
+    if(confirm('Delete this playlist?')){S.playlists=S.playlists.filter(p=>p.code!==S.sel.code);saveLocal();S.view='home';render();}
+  });
+
+  q('do-add',el=>el.onclick=addSong);
+  q('inp-title',el=>{el.onkeydown=e=>{if(e.key==='Enter')addSong();};});
+  q('inp-artist',el=>{el.onkeydown=e=>{if(e.key==='Enter')addSong();};});
+
+  document.querySelectorAll('[data-rid]').forEach(el=>{
+    el.onclick=()=>{
+      const pl=S.sel;pl.songs=pl.songs.filter(s=>s.id!==parseInt(el.dataset.rid));
+      S.playlists=S.playlists.map(p=>p.code===pl.code?pl:p);saveLocal();render();
+    };
+  });
+
+  q('do-copy-link',el=>el.onclick=()=>{
+    const link=getShareLink(S.sharePl);
+    navigator.clipboard.writeText(link).catch(()=>{});
+    showToast('🔗 Link copied! Send to your friend on WhatsApp 🎉');
+  });
+
+  q('open-chat',el=>el.onclick=()=>{
+    S.chatOpen=true;render();
+    if(window.__fbReady&&S.chatUsernameSet)subscribeToChat(S.sel.code);
+    scrollChatBottom();
+  });
+  attachChatEvents();
+}
+
+function addSong(){
+  const ti=document.getElementById('inp-title');const ai=document.getElementById('inp-artist');
+  const title=(ti?.value||'').trim();if(!title)return showToast('Enter a song title!');
+  const artist=(ai?.value||'').trim();
+  const pl=S.sel;if(!pl.songs)pl.songs=[];
+  pl.songs.push({title,artist,id:Date.now()});
+  S.playlists=S.playlists.map(p=>p.code===pl.code?pl:p);
+  saveLocal();render();
+  showToast('✅ Song added!');
+}
+
+function q(id,fn){const el=document.getElementById(id);if(el)fn(el);}
+
+loadLocal();
+checkUrlForPlaylist();
+render();
+</script>
+</body>
+</html>
